@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+authors:
+  - family-names: "Deng"
+    given-names: "Guifeng"
+    orcid: "https://orcid.org/0009-0001-1940-7797"
+    affiliation: "Zhejiang University"
+  - family-names: "Wang"
+    given-names: "Pan"
+    orcid: "https://orcid.org/0009-0000-5628-3394"
+    affiliation: "Wenzhou Medical University"
+  - family-names: "Jiang"
+    given-names: "Haiteng"
+    orcid: "https://orcid.org/0000-0003-0739-8413"
+    affiliation: "Zhejiang University"
+title: "MASS-EX: A Rule-based Annotation Dataset for Interpretable Sleep Staging"
+version: 1.0.0
+date-released: 2026-02-01
