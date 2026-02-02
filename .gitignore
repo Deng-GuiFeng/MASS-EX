@@ -83,3 +83,11 @@ env/
 # OS-specific
 .DS_Store
 Thumbs.db
+
+# MASS-SS3 raw data (requires separate license)
+data/
+*.edf
+*.png
+
+# Reference materials (copyrighted)
+ref/

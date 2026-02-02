@@ -13,6 +13,33 @@ authors:
     given-names: "Haiteng"
     orcid: "https://orcid.org/0000-0003-0739-8413"
     affiliation: "Zhejiang University"
-title: "MASS-EX: A Rule-based Annotation Dataset for Interpretable Sleep Staging"
+title: "MASS-EX: Expert Annotations with Reasoning for Interpretable Sleep Staging"
 version: 1.0.0
 date-released: 2026-02-01
+license: CC-BY-NC-4.0
+repository-code: "https://github.com/your-username/mass-ex"
+keywords:
+  - sleep staging
+  - polysomnography
+  - interpretable AI
+  - explainable machine learning
+  - AASM guidelines
+references:
+  - type: article
+    authors:
+      - family-names: "O'Reilly"
+        given-names: "Christian"
+      - family-names: "Gosselin"
+        given-names: "Nadia"
+      - family-names: "Carrier"
+        given-names: "Julie"
+      - family-names: "Nielsen"
+        given-names: "Tore"
+    title: "Montreal Archive of Sleep Studies: an open-access resource for instrument benchmarking and exploratory research"
+    journal: "Journal of Sleep Research"
+    volume: 23
+    issue: 6
+    start: 628
+    end: 635
+    year: 2014
+    doi: "10.1111/jsr.12169"

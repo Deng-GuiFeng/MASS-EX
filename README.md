@@ -1,141 +1,196 @@
-# MASS-EX: A Rule-based Annotation Dataset for Interpretable Sleep Staging
+# MASS-EX: Expert Annotations with Reasoning for Interpretable Sleep Staging
 
-**Version:** 1.0.0  
-**Release Date:** February 1, 2026  
-**Contact:** Guifeng Deng (12415024@zju.edu.cn)
+[中文版](README_zh.md)
 
----
+**Version:** 1.0.0 &nbsp;|&nbsp; **License:** CC BY-NC 4.0 &nbsp;|&nbsp; **Contact:** 12415024@zju.edu.cn
 
-## 1. Introduction
+## Overview
 
-MASS-EX (**M**ontreal **A**rchive of **S**leep **S**tudies - **Ex**planations) is a derivative dataset designed to facilitate research in interpretable automated sleep staging. It provides detailed, expert-derived annotations and the explicit reasoning rules used for scoring, based on a subset of the Montreal Archive of Sleep Studies (MASS) SS3 cohort [1].
+MASS-EX (**M**ontreal **A**rchive of **S**leep **S**tudies - **Ex**planations) is a derivative annotation dataset based on the Montreal Archive of Sleep Studies (MASS) SS3 subset. It provides expert-derived sleep stage annotations with explicit reasoning and rule references for each 30-second epoch, designed to support research in interpretable automated sleep staging.
 
-This dataset was created to bridge the gap between black-box machine learning models and the nuanced, rule-based decision-making process of human experts. By providing not just the sleep stage labels but also the specific AASM-based rules applied for each 30-second epoch, MASS-EX enables the development and evaluation of models that can explain their predictions.
+| Statistic | Value |
+|-----------|-------|
+| Subjects | 62 |
+| Total Epochs | 59,317 |
+| Annotated Epochs | 59,193 |
+| Fine Annotations (with reasoning) | 5 subjects, 5,016 epochs (5,006 annotated) |
+| Coarse Annotations (rules only) | 57 subjects, 54,301 epochs (54,187 annotated) |
+| Sleep Stages | W, N1, N2, N3, R |
+| Scoring Rules | 15 AASM-based rules |
 
-**Key Features:**
+> **Important:** This dataset contains only annotations. The underlying PSG signals must be obtained separately from the [MASS repository](https://borealisdata.ca/dataset.xhtml?persistentId=doi:10.5683/SP3/9MYUCS).
 
-*   **Expert Annotations:** ~58,000 epochs scored by certified sleep technologists across 62 subjects.
-*   **Two-Tier Annotation:**
-    *   **Fine-grained:** For 5 subjects, annotations include detailed `reasoning_text` explaining the scoring logic.
-    *   **Coarse:** For 57 subjects, annotations include the list of `applicable_rules`.
-*   **Rule-based Framework:** A comprehensive library of 15 explicit scoring rules adapted from the AASM manual.
-*   **Reproducibility Scripts:** Python scripts are provided to demonstrate how to process the original MASS data and render the PSG epochs into images.
+## Annotation Format
 
-**Important Note:** This dataset **does not** contain any raw or rendered polysomnography (PSG) signal data. Users must first obtain access to the original MASS-SS3 dataset via their official repository.
+### Fine Annotations
+Include detailed reasoning text explaining the scoring decision for each epoch.
 
-## 2. Rendered Samples
+| Column | Description |
+|--------|-------------|
+| `custom_id` | Unique epoch identifier (`{subject}#{epoch}_{stage}`) |
+| `Subject` | Subject ID from MASS-SS3 |
+| `N` | Epoch number (0-indexed) |
+| `Stage` | Sleep stage (W/N1/N2/N3/R) |
+| `reasoning_text` | Expert reasoning for the scoring decision |
+| `applicable_rules` | Rule IDs applied (e.g., "W.1, W.2") |
 
-To provide a visual context for the annotations, here are samples of rendered 30-second PSG epochs, paired with their corresponding expert annotations.
+> **Note:** The first (N=0) and last epochs have empty `reasoning_text` and `applicable_rules` fields. This is because sleep technologists determine each epoch's stage by examining at least three consecutive epochs (N-1, N, and N+1) together, making boundary epochs impossible to annotate with the same methodology.
 
-### Fine-grained Annotation Samples (with Reasoning Text)
+### Coarse Annotations
+Contain rule references without detailed reasoning.
 
-| Image | Custom ID | Stage | Applicable Rules | Reasoning Text |
-| :--- | :--- | :--- | :--- | :--- |
-| <img src="./rendered_samples/fine_examples/01-03-0001_0_W.png" width="400"> | `01-03-0001_0#W` | W | W.1, W.2 | In the target epoch N, the O2-M1 channel (red) displays a clear alpha rhythm (8-13 Hz) for approximately 22 seconds of the 30-second epoch (73.3%), characterized by a sinusoidal pattern with amplitude occupying 40-50% of the channel height (40-50 µV peak-to-peak) over the occipital region... |
-| <img src="./rendered_samples/fine_examples/01-03-0001_100_N3.png" width="400"> | `01-03-0001_100#N3` | N3 | N3.1 | In the target epoch N, the F4-M1 channel (yellow) and C4-M1 channel (green) display high-amplitude (>75 µV peak-to-peak) slow-wave activity (0.5–2 Hz) for approximately 20 seconds, which constitutes 66.7% of the 30-second epoch... |
-| <img src="./rendered_samples/fine_examples/01-03-0001_200_N2.png" width="400"> | `01-03-0001_200#N2` | N2 | N2.1 | In the target epoch N, a clear K-complex is visible in the F4-M1 channel (yellow) at 12 seconds, characterized by a sharp negative deflection followed by a positive component with a total duration of approximately 0.8 seconds... |
-| <img src="./rendered_samples/fine_examples/01-03-0001_300_R.png" width="400"> | `01-03-0001_300#R` | R | R.1 | The target epoch N displays low-amplitude mixed-frequency EEG activity across all channels... The EOG channels (LOC cyan, ROC magenta) show conjugate rapid eye movements (REMs) at 5-7 seconds and 18-20 seconds... The chin EMG channel (blue) exhibits the lowest muscle tone... |
-| <img src="./rendered_samples/fine_examples/01-03-0001_400_N2.png" width="400"> | `01-03-0001_400#N2` | N2 | N2.2 | The target epoch N continues from a preceding N2 epoch and shows low-amplitude mixed-frequency EEG activity. Although no K-complexes or sleep spindles are present in this specific epoch, it does not meet the criteria for any other stage... |
+| Column | Description |
+|--------|-------------|
+| `custom_id` | Unique epoch identifier |
+| `Subject` | Subject ID from MASS-SS3 |
+| `N` | Epoch number (0-indexed) |
+| `Stage` | Sleep stage (W/N1/N2/N3/R) |
+| `applicable_rules` | Rule IDs applied |
 
-### Coarse Annotation Samples (without Reasoning Text)
+> **Note:** The first (N=0) and last epochs have empty `applicable_rules` fields, as sleep staging requires examining three consecutive epochs (N-1, N, N+1), which is not possible at recording boundaries.
 
-| Image | Custom ID | Stage | Applicable Rules |
-| :--- | :--- | :--- | :--- |
-| <img src="./rendered_samples/coarse_examples/01-03-0006_0_W.png" width="400"> | `01-03-0006_0#W` | W | W.1, W.2 |
-| <img src="./rendered_samples/coarse_examples/01-03-0006_100_N3.png" width="400"> | `01-03-0006_100#N3` | N3 | N3.1 |
-| <img src="./rendered_samples/coarse_examples/01-03-0006_200_W.png" width="400"> | `01-03-0006_200#W` | W | W.1 |
-| <img src="./rendered_samples/coarse_examples/01-03-0006_300_N2.png" width="400"> | `01-03-0006_300#N2` | N2 | N2.1 |
-| <img src="./rendered_samples/coarse_examples/01-03-0006_400_R.png" width="400"> | `01-03-0006_400#R` | R | R.1 |
+## Data Samples
 
-## 3. Dataset Structure
+<table>
+<tr>
+<th colspan="2">Fine Annotation Sample (01-03-0001, Epoch 11, N2)</th>
+</tr>
+<tr>
+<td colspan="2"><img src="assets/sample_fine_01-03-0001_11_N2.png" width="600"></td>
+</tr>
+<tr>
+<td><b>Stage</b></td>
+<td>N2</td>
+</tr>
+<tr>
+<td><b>Rules</b></td>
+<td>N2.1</td>
+</tr>
+<tr>
+<td><b>Reasoning</b></td>
+<td><i>In the target epoch N, the EEG channels (F4-M1 yellow, C4-M1 green, O2-M1 red) display low-amplitude mixed-frequency (LAMF) activity with dominant 4–7 Hz theta waves. A K complex is identified in the F4-M1 channel at 12 seconds, characterized by a negative sharp wave immediately followed by a positive component with a total duration of approximately 0.6 seconds, clearly distinguishable from background activity. The O2-M1 channel shows no alpha rhythm (8–13 Hz). The EOG channels (LOC cyan, ROC magenta) exhibit slow eye movements without rapid eye movements. The chin EMG channel (blue) demonstrates low muscle tone with baseline activity at approximately 25% of the channel height. No high-amplitude slow waves (>75 µV peak-to-peak) are observed in any EEG channel...</i></td>
+</tr>
+</table>
+
+<table>
+<tr>
+<th colspan="2">Coarse Annotation Sample (01-03-0006, Epoch 40, N3)</th>
+</tr>
+<tr>
+<td colspan="2"><img src="assets/sample_coarse_01-03-0006_40_N3.png" width="600"></td>
+</tr>
+<tr>
+<td><b>Stage</b></td>
+<td>N3</td>
+</tr>
+<tr>
+<td><b>Rules</b></td>
+<td>N3.1</td>
+</tr>
+</table>
+
+The 15 scoring rules referenced in annotations are documented in [sleep_staging_rules.md](sleep_staging_rules.md). These rules were extracted and summarized by two professionally trained sleep technologists based on the AASM guidelines, applicable to the six selected channels and adult populations.
+
+## Repository Structure
 
 ```
 mass-ex/
-├── .gitignore
-├── CITATION.cff
-├── LICENSE
 ├── README.md
+├── README_zh.md
+├── LICENSE                      # CC BY-NC 4.0
+├── CITATION.cff
 ├── requirements.txt
+├── sleep_staging_rules.md       # 15 AASM-based scoring rules
 ├── annotations/
-│   ├── fine_annotations/     (5 subjects, each as a .csv file)
+│   ├── fine/                    # 5 subjects with reasoning
 │   │   ├── 01-03-0001.csv
 │   │   └── ...
-│   └── coarse_annotations/   (57 subjects, each as a .csv file)
+│   └── coarse/                  # 57 subjects without reasoning
 │       ├── 01-03-0006.csv
 │       └── ...
-├── rendered_samples/
-│   ├── fine_examples/
-│   └── coarse_examples/
-├── rules/
-│   └── sleep_staging_rules.md
+├── assets/                      # Sample images for README
 └── scripts/
-    ├── MASS.py
-    └── eeg_renderer.py
+    ├── preprocess_mass.py       # MASS-SS3 preprocessing and rendering pipeline
+    └── psg_renderer.py          # PSG epoch rendering module
 ```
 
-## 4. How to Use
+## Getting Started
 
-1.  **Obtain MASS-SS3:** First, you must apply for and download the original MASS-SS3 dataset from the [official repository](https://borealisdata.ca/dataset.xhtml?persistentId=doi:10.5683/SP3/9MYUCS).
+### 1. Obtain MASS-SS3 Data
+Apply for access at the [MASS repository](https://borealisdata.ca/dataset.xhtml?persistentId=doi:10.5683/SP3/9MYUCS) and download the SS3 subset.
 
-2.  **Install Dependencies:** Install the required Python packages:
-    ```bash
-    pip install -r requirements.txt
-    ```
+### 2. Install Dependencies
+```bash
+pip install -r requirements.txt
+```
 
-3.  **Explore Annotations:** The `annotations/` directory contains the core data of this project. You can load the individual CSV files for each subject using pandas to explore the labels and reasoning.
+### 3. Organize Data
+```
+mass-ex/
+└── data/
+    └── MASS-SS3/
+        └── edfs/
+            ├── 01-03-0001 PSG.edf
+            ├── 01-03-0001 Base.edf
+            └── ...
+```
 
-4.  **Use the Scripts:** The `scripts/` directory contains helper functions to load data from the original `.edf` files (`MASS.py`) and to render the PSG epochs into images (`eeg_renderer.py`), as shown in the samples above. Note that the scripts are provided as a reference for reproducibility and may require path adjustments.
+### 4. Process and Render
+```bash
+python scripts/preprocess_mass.py --input data/MASS-SS3/edfs --output data/MASS-SS3/images
+```
 
-## 5. Data Description
+### 5. Load Annotations
+```python
+import pandas as pd
 
-### Annotations
+# Load fine annotation
+fine = pd.read_csv("annotations/fine/01-03-0001.csv")
+print(fine[["custom_id", "Stage", "applicable_rules"]].head())
 
-*   **`annotations/fine_annotations/`**: Contains 5 CSV files, one for each of the first 5 subjects. These files include the `reasoning_text` column.
-*   **`annotations/coarse_annotations/`**: Contains 57 CSV files, one for each of the remaining 57 subjects. The `reasoning_text` column is omitted.
+# Load coarse annotation
+coarse = pd.read_csv("annotations/coarse/01-03-0006.csv")
+print(coarse.head())
+```
 
-**Columns in each CSV file:**
+## PSG Channels
 
-| Column Name | Data Type | Description |
-| :--- | :--- | :--- |
-| `custom_id` | String | A unique identifier for each epoch, combining subject ID and epoch number. |
-| `Subject` | String | The subject identifier from the original MASS dataset. |
-| `N` | Integer | The 30-second epoch number within the subject's recording. |
-| `Stage` | String | The sleep stage label (W, N1, N2, N3, R). |
-| `reasoning_text` | String | (Fine annotations only) A detailed, human-readable explanation of the scoring decision. |
-| `applicable_rules` | String | A list of rule IDs (e.g., "W.1, N2.3") from the `sleep_staging_rules.md` file that apply to the epoch. |
+Six channels selected following AASM recommendations: F4-M1, C4-M1, O2-M1, E1-M2, E2-M2, Chin EMG.
 
-### Rules
+## Citation
 
-*   **`rules/sleep_staging_rules.md`**: A Markdown file detailing the 15 scoring rules used for annotation.
-
-## 6. Citation
-
-If you use the MASS-EX dataset in your research, please cite this work. The citation information is available in the `CITATION.cff` file.
-
-A Zenodo DOI will be generated upon the first public release of this dataset.
-
-Furthermore, you **must** also cite the original Montreal Archive of Sleep Studies (MASS) paper:
+If you use MASS-EX in your research, please cite:
 
 ```bibtex
-@article{oreilly2014montreal,
-  title = {Montreal Archive of Sleep Studies: an open-access resource for instrument benchmarking and exploratory research},
-  author = {O'Reilly, Christian and Gosselin, Nadia and Carrier, Julie and Nielsen, Tore},
-  journal = {Journal of Sleep Research},
-  volume = {23},
-  number = {6},
-  pages = {628--635},
-  year = {2014},
-  doi = {10.1111/jsr.12169},
-  publisher = {Wiley Online Library}
+@dataset{mass_ex_2026,
+  author    = {Deng, Guifeng and Wang, Pan and Jiang, Haiteng},
+  title     = {{MASS-EX}: Expert Annotations with Reasoning for Interpretable Sleep Staging},
+  year      = {2026},
+  publisher = {Zenodo},
+  version   = {1.0.0}
 }
 ```
 
-## 7. License and Usage Restrictions
+Additionally, cite the original MASS dataset:
 
-*   The MASS-EX dataset (annotations, rules, and scripts) is licensed under the **Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)** license. See the `LICENSE` file for more details.
-*   Usage of this dataset is strictly limited to **non-commercial research purposes**.
-*   Your use of the underlying PSG data is subject to the terms and conditions of the original **MASS dataset license**. You are responsible for adhering to their requirements.
+```bibtex
+@article{oreilly2014mass,
+  author  = {O'Reilly, Christian and Gosselin, Nadia and Carrier, Julie and Nielsen, Tore},
+  title   = {Montreal Archive of Sleep Studies: an open-access resource for instrument benchmarking and exploratory research},
+  journal = {Journal of Sleep Research},
+  volume  = {23},
+  number  = {6},
+  pages   = {628--635},
+  year    = {2014},
+  doi     = {10.1111/jsr.12169}
+}
+```
 
----
+## License
 
-*This dataset was prepared by Guifeng Deng, Pan Wang, and Haiteng Jiang.*
+This dataset is licensed under [CC BY-NC 4.0](LICENSE). Use of the underlying PSG data is subject to the [MASS dataset license](https://borealisdata.ca/dataset.xhtml?persistentId=doi:10.5683/SP3/9MYUCS).
+
+## References
+
+1. O'Reilly C, et al. Montreal Archive of Sleep Studies: an open-access resource for instrument benchmarking and exploratory research. *J Sleep Res*. 2014;23(6):628-635.
+2. Berry RB, et al. The AASM Manual for the Scoring of Sleep and Associated Events: Rules, Terminology and Technical Specifications. Version 3.0. American Academy of Sleep Medicine, 2023.
