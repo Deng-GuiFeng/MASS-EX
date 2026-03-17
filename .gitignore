@@ -86,3 +86,6 @@ Thumbs.db
 
 # MASS-SS3 raw data (requires separate license)
 data/
+
+# Internal task prompts
+PROMPT.md

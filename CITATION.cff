@@ -1,5 +1,11 @@
 cff-version: 1.2.0
-message: "If you use this dataset, please cite it as below."
+message: "If you use this dataset, please cite both the accompanying paper and this dataset as below."
+title: "MASS-EX: Expert-Annotated Dataset for Interpretable Sleep Staging"
+version: 1.0.0
+date-released: 2026-02-01
+license: CC-BY-NC-4.0
+repository-code: "https://github.com/Deng-GuiFeng/MASS-EX"
+type: dataset
 authors:
   - family-names: "Deng"
     given-names: "Guifeng"
@@ -7,23 +13,44 @@ authors:
     affiliation: "Zhejiang University"
   - family-names: "Wang"
     given-names: "Pan"
-    orcid: "https://orcid.org/0009-0000-5628-3394"
+    orcid: "https://orcid.org/0009-0001-6664-6934"
     affiliation: "Wenzhou Medical University"
+  - family-names: "Li"
+    given-names: "Tao"
+    orcid: "https://orcid.org/0000-0003-3831-901X"
+    affiliation: "Zhejiang University"
   - family-names: "Jiang"
     given-names: "Haiteng"
     orcid: "https://orcid.org/0000-0003-0739-8413"
     affiliation: "Zhejiang University"
-title: "MASS-EX: Expert Annotations with Reasoning for Interpretable Sleep Staging"
-version: 1.0.0
-date-released: 2026-02-01
-license: CC-BY-NC-4.0
-repository-code: "https://github.com/your-username/mass-ex"
+contact:
+  - email: "litaozjusc@zju.edu.cn"
+    family-names: "Li"
+    given-names: "Tao"
+  - email: "h.jiang@zju.edu.cn"
+    family-names: "Jiang"
+    given-names: "Haiteng"
 keywords:
   - sleep staging
   - polysomnography
-  - interpretable AI
-  - explainable machine learning
-  - AASM guidelines
+  - explainable AI
+  - vision-language model
+  - AASM scoring rules
+  - expert annotation
+  - interpretable machine learning
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Deng"
+      given-names: "Guifeng"
+    - family-names: "Wang"
+      given-names: "Pan"
+    - family-names: "Li"
+      given-names: "Tao"
+    - family-names: "Jiang"
+      given-names: "Haiteng"
+  title: "SleepVLM: Explainable and Rule-Grounded Sleep Staging via a Vision-Language Model"
+  year: 2026
 references:
   - type: article
     authors:
