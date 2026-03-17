@@ -15,8 +15,8 @@ The script performs the following operations:
    - F4-M1 (frontal EEG) - for K-complex and slow-wave detection
    - C4-M1 (central EEG) - for sleep spindle detection  
    - O2-M1 (occipital EEG) - for alpha rhythm detection
-   - E1-M2 (left EOG) - for eye movement detection
-   - E2-M2 (right EOG) - for eye movement detection
+   - LOC (left EOG) - for eye movement detection
+   - ROC (right EOG) - for eye movement detection
    - Chin EMG - for muscle tone assessment
 3. Aligns signals with sleep stage annotations
 4. Renders each 30-second epoch as a standardized image
@@ -33,8 +33,7 @@ Directory Structure:
 -------------------
 Before running this script, organize your data as follows:
 
-    your_workspace/
-    ├── mass-ex/                      # This repository
+    MASS-EX/
     └── data/
         └── MASS-SS3/
             └── edfs/
@@ -47,7 +46,7 @@ Before running this script, organize your data as follows:
 Usage:
 ------
     # From the repository root directory:
-    python scripts/preprocess_mass.py --input ../data/MASS-SS3/edfs --output ../data/MASS-SS3/images
+    python scripts/preprocess_mass.py --input data/MASS-SS3/edfs --output data/MASS-SS3/images
 
     # Or with default paths:
     python scripts/preprocess_mass.py
@@ -123,13 +122,13 @@ CHANNEL_CONFIG = {
     # Used for: Alpha rhythm detection during wakefulness
     'O2': ('EEG O2-CLE', 'EEG O2-LER'),
     
-    # Left EOG (E1 referenced to mastoid)
+    # Left EOG (LOC referenced to mastoid)
     # Used for: Eye movement detection (slow eye movements, REMs)
-    'E1': ('EOG Left Horiz',),
-    
-    # Right EOG (E2 referenced to mastoid)
+    'LOC': ('EOG Left Horiz',),
+
+    # Right EOG (ROC referenced to mastoid)
     # Used for: Eye movement detection (conjugate movements)
-    'E2': ('EOG Right Horiz',),
+    'ROC': ('EOG Right Horiz',),
     
     # Chin EMG (bipolar: Chin1 - Chin2)
     # Used for: Muscle tone assessment (critical for REM identification)

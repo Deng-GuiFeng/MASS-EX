@@ -1,0 +1,48 @@
+{
+  "title": "MASS-EX: Expert-Annotated Dataset for Interpretable Sleep Staging",
+  "description": "MASS-EX (Montreal Archive of Sleep Studies — EXpert annotations) is an expert-annotated dataset built upon the MASS SS3 subset. For each 30-second polysomnography epoch, it provides a sleep stage label, applicable AASM rule identifiers, and—for a fine-annotated subset—a full expert-written rationale. The dataset comprises 62 subjects and 59,193 annotated epochs (5,006 with full rationale, 54,187 with rule identifiers only), covering five sleep stages (W, N1, N2, N3, R) and a library of 15 AASM-based scoring rules.",
+  "upload_type": "dataset",
+  "creators": [
+    {
+      "name": "Deng, Guifeng",
+      "orcid": "0009-0001-1940-7797",
+      "affiliation": "Zhejiang University"
+    },
+    {
+      "name": "Wang, Pan",
+      "orcid": "0009-0001-6664-6934",
+      "affiliation": "Wenzhou Medical University"
+    },
+    {
+      "name": "Li, Tao",
+      "orcid": "0000-0003-3831-901X",
+      "affiliation": "Zhejiang University"
+    },
+    {
+      "name": "Jiang, Haiteng",
+      "orcid": "0000-0003-0739-8413",
+      "affiliation": "Zhejiang University"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-nc-4.0",
+  "version": "1.0.0",
+  "keywords": [
+    "sleep staging",
+    "polysomnography",
+    "explainable AI",
+    "vision-language model",
+    "AASM scoring rules",
+    "expert annotation",
+    "interpretable machine learning"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5683/SP3/9MYUCS",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "This dataset contains annotations only. The underlying PSG signals must be obtained separately from the MASS repository (https://borealisdata.ca/dataset.xhtml?persistentId=doi:10.5683/SP3/9MYUCS)."
+}

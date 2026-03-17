@@ -30,8 +30,8 @@ Channel Layout (top to bottom):
 1. F4-M1 (Yellow)  - Frontal EEG
 2. C4-M1 (Green)   - Central EEG  
 3. O2-M1 (Red)     - Occipital EEG
-4. E1-M2 (Cyan)    - Left EOG
-5. E2-M2 (Magenta) - Right EOG
+4. LOC (Cyan)      - Left EOG
+5. ROC (Magenta)   - Right EOG
 6. Chin EMG (Blue) - Muscle activity
 
 Signal Processing:
@@ -91,8 +91,8 @@ RENDER_CONFIG = {
         'F4': '#FFFF00',    # Yellow - frontal EEG
         'C4': '#00FF00',    # Green - central EEG
         'O2': '#FF0000',    # Red - occipital EEG
-        'E1': '#00FFFF',    # Cyan - left EOG
-        'E2': '#FF00FF',    # Magenta - right EOG
+        'LOC': '#00FFFF',   # Cyan - left EOG
+        'ROC': '#FF00FF',   # Magenta - right EOG
         'Chin': '#0000FF',  # Blue - chin EMG
     },
     
@@ -102,8 +102,8 @@ RENDER_CONFIG = {
         'F4': (-50.0, 50.0),
         'C4': (-50.0, 50.0),
         'O2': (-50.0, 50.0),
-        'E1': (-50.0, 50.0),
-        'E2': (-50.0, 50.0),
+        'LOC': (-50.0, 50.0),
+        'ROC': (-50.0, 50.0),
         'Chin': (-40.0, 40.0),
     },
 }
@@ -280,7 +280,7 @@ def preprocess_channel(channel_data, sample_rate, channel_name, target_rate=100)
     data = channel_data.copy()
     
     # Select filter configuration based on channel type
-    if channel_name in ['F4', 'C4', 'O2', 'E1', 'E2']:
+    if channel_name in ['F4', 'C4', 'O2', 'LOC', 'ROC']:
         # EEG and EOG channels
         filter_cfg = FILTER_CONFIG['eeg_eog']
     elif channel_name == 'Chin':
@@ -509,7 +509,7 @@ def render_psg_from_dict(sig_dict, stages, output_dir, subject_id):
         return []
     
     # Get channel names (in consistent order)
-    channel_order = ['F4', 'C4', 'O2', 'E1', 'E2', 'Chin']
+    channel_order = ['F4', 'C4', 'O2', 'LOC', 'ROC', 'Chin']
     channel_names = [ch for ch in channel_order if ch in processed]
     n_channels = len(channel_names)
     
