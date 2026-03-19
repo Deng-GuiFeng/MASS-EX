@@ -3,7 +3,7 @@
 [English](README.md)
 
 > **关联论文：**  
-> Guifeng Deng, Pan Wang, Tao Li, Haiteng Jiang. "SleepVLM: Explainable and Rule-Grounded Sleep Staging via a Vision-Language Model." *准备中。*  
+> Guifeng Deng, Pan Wang, Jiquan Wang, Tao Li, Haiteng Jiang. "SleepVLM: Explainable and Rule-Grounded Sleep Staging via a Vision-Language Model." *准备中。*  
 > 本仓库将在预印本发布后公开。
 
 ---
@@ -209,10 +209,10 @@ MASS 数据集的采集已获得相应的机构伦理批准，详见 O'Reilly et
 
 ```bibtex
 @article{deng2026sleepvlm,
-  author    = {Deng, Guifeng and Wang, Pan and Li, Tao and Jiang, Haiteng},
+  author    = {Deng, Guifeng and Wang, Pan and Wang, Jiquan and Li, Tao and Jiang, Haiteng},
   title     = {{SleepVLM}: Explainable and Rule-Grounded Sleep Staging
                via a Vision-Language Model},
-  journal   = {}, % TODO: 发表后更新
+  journal   = {}, % TODO: update after publication
   year      = {2026}
 }
 
@@ -223,7 +223,7 @@ MASS 数据集的采集已获得相应的机构伦理批准，详见 O'Reilly et
   year      = {2026},
   publisher = {Zenodo},
   version   = {1.0.0},
-  doi       = {} % TODO: 预留 Zenodo DOI 后填入
+  doi       = {10.5281/zenodo.19087197}
 }
 ```
 
