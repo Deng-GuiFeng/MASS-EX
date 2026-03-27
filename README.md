@@ -3,7 +3,7 @@
 [中文版](README_zh.md)
 
 > **Associated Paper:**  
-> Guifeng Deng, Pan Wang, Jiquan Wang, Tao Li, Haiteng Jiang. "SleepVLM: Explainable and Rule-Grounded Sleep Staging via a Vision-Language Model." *In preparation.*  
+> Guifeng Deng, Pan Wang, Jiquan Wang, Wanjun Guo, Tao Li, Haiteng Jiang. "SleepVLM: Explainable and Rule-Grounded Sleep Staging via a Vision-Language Model." *In preparation.*  
 > This repository will be made public upon release of the preprint.
 
 ---
@@ -14,6 +14,7 @@
 |------|------------|-------|
 | Guifeng Deng | Zhejiang University | [0009-0001-1940-7797](https://orcid.org/0009-0001-1940-7797) |
 | Pan Wang | Wenzhou Medical University | [0009-0001-6664-6934](https://orcid.org/0009-0001-6664-6934) |
+| Wanjun Guo | Zhejiang University | [0000-0002-0517-3352](https://orcid.org/0000-0002-0517-3352) |
 | Tao Li ✉ | Zhejiang University | [0000-0003-3831-901X](https://orcid.org/0000-0003-3831-901X) |
 | Haiteng Jiang ✉ | Zhejiang University | [0000-0003-0739-8413](https://orcid.org/0000-0003-0739-8413) |
 

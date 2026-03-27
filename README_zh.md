@@ -3,7 +3,7 @@
 [English](README.md)
 
 > **关联论文：**  
-> Guifeng Deng, Pan Wang, Jiquan Wang, Tao Li, Haiteng Jiang. "SleepVLM: Explainable and Rule-Grounded Sleep Staging via a Vision-Language Model." *准备中。*  
+> Guifeng Deng, Pan Wang, Jiquan Wang, Wanjun Guo, Tao Li, Haiteng Jiang. "SleepVLM: Explainable and Rule-Grounded Sleep Staging via a Vision-Language Model." *准备中。*  
 > 本仓库将在预印本发布后公开。
 
 ---
@@ -14,6 +14,7 @@
 |------|------|-------|
 | 邓贵锋 | 浙江大学 | [0009-0001-1940-7797](https://orcid.org/0009-0001-1940-7797) |
 | 王盼 | 温州医科大学 | [0009-0001-6664-6934](https://orcid.org/0009-0001-6664-6934) |
+| 郭万军 | 浙江大学 | [0000-0002-0517-3352](https://orcid.org/0000-0002-0517-3352) |
 | 李涛 ✉ | 浙江大学 | [0000-0003-3831-901X](https://orcid.org/0000-0003-3831-901X) |
 | 江海腾 ✉ | 浙江大学 | [0000-0003-0739-8413](https://orcid.org/0000-0003-0739-8413) |
 
