@@ -42,6 +42,12 @@
       "relation": "isDerivedFrom",
       "resource_type": "dataset",
       "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2603.26738",
+      "relation": "isDescribedBy",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
     }
   ],
   "notes": "This dataset contains annotations only. The underlying PSG signals must be obtained separately from the MASS repository (https://borealisdata.ca/dataset.xhtml?persistentId=doi:10.5683/SP3/9MYUCS)."

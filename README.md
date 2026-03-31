@@ -3,8 +3,7 @@
 [中文版](README_zh.md)
 
 > **Associated Paper:**  
-> Guifeng Deng, Pan Wang, Jiquan Wang, Wanjun Guo, Tao Li, Haiteng Jiang. "SleepVLM: Explainable and Rule-Grounded Sleep Staging via a Vision-Language Model." *In preparation.*  
-> This repository will be made public upon release of the preprint.
+> Guifeng Deng, Pan Wang, Jiquan Wang, Shuying Rao, Junyi Xie, Wanjun Guo, Tao Li, Haiteng Jiang. "SleepVLM: Explainable and Rule-Grounded Sleep Staging via a Vision-Language Model." *arXiv preprint*, 2026. [arXiv:2603.26738](https://arxiv.org/abs/2603.26738)
 
 ---
 
@@ -210,11 +209,14 @@ If you use MASS-EX in your research, please cite both the accompanying paper and
 
 ```bibtex
 @article{deng2026sleepvlm,
-  author    = {Deng, Guifeng and Wang, Pan and Wang, Jiquan and Li, Tao and Jiang, Haiteng},
+  author    = {Deng, Guifeng and Wang, Pan and Wang, Jiquan and Rao, Shuying and Xie, Junyi and Guo, Wanjun and Li, Tao and Jiang, Haiteng},
   title     = {{SleepVLM}: Explainable and Rule-Grounded Sleep Staging
                via a Vision-Language Model},
-  journal   = {}, % TODO: update after publication
-  year      = {2026}
+  year      = {2026},
+  eprint    = {2603.26738},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  doi       = {10.48550/arXiv.2603.26738}
 }
 
 @dataset{deng2026massex,
@@ -251,6 +253,6 @@ This dataset is licensed under [Creative Commons Attribution-NonCommercial 4.0 I
 
 ## References
 
-1. Deng G, Wang P, Li T, Jiang H. SleepVLM: Explainable and Rule-Grounded Sleep Staging via a Vision-Language Model. *In preparation.* 2026.
+1. Deng G, Wang P, Wang J, Rao S, Xie J, Guo W, Li T, Jiang H. SleepVLM: Explainable and Rule-Grounded Sleep Staging via a Vision-Language Model. *arXiv preprint arXiv:2603.26738.* 2026.
 2. O'Reilly C, Gosselin N, Carrier J, Nielsen T. Montreal Archive of Sleep Studies: an open-access resource for instrument benchmarking and exploratory research. *J Sleep Res*. 2014;23(6):628–635.
 3. Berry RB, et al. The AASM Manual for the Scoring of Sleep and Associated Events: Rules, Terminology and Technical Specifications. Version 3. American Academy of Sleep Medicine; 2023.

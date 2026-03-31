@@ -45,12 +45,22 @@ preferred-citation:
       given-names: "Guifeng"
     - family-names: "Wang"
       given-names: "Pan"
+    - family-names: "Wang"
+      given-names: "Jiquan"
+    - family-names: "Rao"
+      given-names: "Shuying"
+    - family-names: "Xie"
+      given-names: "Junyi"
+    - family-names: "Guo"
+      given-names: "Wanjun"
     - family-names: "Li"
       given-names: "Tao"
     - family-names: "Jiang"
       given-names: "Haiteng"
   title: "SleepVLM: Explainable and Rule-Grounded Sleep Staging via a Vision-Language Model"
   year: 2026
+  doi: "10.48550/arXiv.2603.26738"
+  url: "https://arxiv.org/abs/2603.26738"
 references:
   - type: article
     authors:
