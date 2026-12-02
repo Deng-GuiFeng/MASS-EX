@@ -1,67 +1,58 @@
-# Sleep Staging Rules
+# Sleep Staging Rule Set
 
-This document outlines the 15 sleep staging rules adapted from the AASM Manual for the Scoring of Sleep and Associated Events. These rules were used by expert sleep technologists to annotate the MASS-EX dataset.
+The 15 rules below were adapted from Version 3 of the AASM Manual for the Scoring of Sleep and Associated Events for scoring adult sleep from six channels: F4-M1, C4-M1, O2-M1, LOC, ROC, and chin EMG. MASS-EX annotations cite these rule identifiers.
 
----
+LAMF, low-amplitude mixed-frequency; REMs, rapid eye movements; SEMs, slow eye movements.
+
+## Scoring Rules
 
 ### Stage W (Wakefulness)
 
-Score an epoch as **Stage W** if more than 50% of the epoch meets any of the following criteria:
+Score as stage W when >50% of the epoch satisfies any of:
 
--   **Rule W.1**: The EEG shows alpha rhythm over the occipital region.
--   **Rule W.2**: Eye blinks at a frequency of 0.5–2 Hz are present.
--   **Rule W.3**: Irregular, conjugate rapid eye movements are present, accompanied by normal or increased chin EMG tone.
+- **Rule W.1 (Onset):** Posterior dominant rhythm (alpha rhythm, 8–13 Hz), primarily measured in the occipital derivation (O2-M1).
+- **Rule W.2 (Onset):** Eye blinks (conjugate vertical movements at 0.5–2 Hz) in EOG channels.
+- **Rule W.3 (Onset):** Irregular, conjugate REMs in EOG channels associated with normal or high chin muscle tone.
 
-### Stage N1 (NREM Stage 1)
+### Stage N1 (NREM 1)
 
--   **For individuals who generate an alpha rhythm**:
-    -   **Rule N1.1**: If attenuation of the alpha rhythm (replacement by low-amplitude, mixed-frequency (LAMF) activity) occurs for more than 50% of the epoch, score as **Stage N1**.
--   **For individuals who do not generate an alpha rhythm**:
-    -   **Rule N1.2**: Commence scoring **Stage N1** from the earliest appearance of any of the following phenomena:
-        -   EEG activity shifts into the 4–7 Hz range, with background frequencies slowed by ≥1 Hz compared with Stage W.
-        -   Vertex sharp waves appear.
-        -   Slow eye movements appear.
+- **Rule N1.1 (Onset, alpha generators):** Posterior dominant rhythm is attenuated and replaced by LAMF activity for >50% of the epoch.
+- **Rule N1.2 (Onset, non-alpha generators):** Earliest appearance of EEG slowing by ≥1 Hz from stage W (into the 4–7 Hz range), vertex sharp waves, or SEMs.
 
-### Stage N2 (NREM Stage 2)
+### Stage N2 (NREM 2)
 
--   **Start of Stage N2**:
-    -   **Rule N2.1**: Begin scoring **Stage N2** if one or both of the following waveforms occur (and N3 criteria are not met). The waveform must appear in the first half of the current epoch or the last half of the previous epoch:
-        -   One or more K-complexes (not associated with arousals).
-        -   One or more sleep spindles.
--   **Continuation of Stage N2**:
-    -   **Rule N2.2**: If an epoch consists of LAMF activity without K-complexes or sleep spindles but follows an epoch scored as Stage N2 by Rule N2.1 and no arousal occurs, continue scoring as **Stage N2**.
-    -   **Rule N2.3 (Continuation after N3)**: An epoch following Stage N3 that no longer meets N3 criteria, and does not meet criteria for Stage W or Stage R, is scored as **Stage N2**.
--   **End of Stage N2**:
-    -   **Rule N2.4**: End scoring **Stage N2** when any of the following events occur:
-        -   Transition to Stage W, Stage N3, or Stage R.
-        -   An arousal occurs. The epoch after the arousal should be scored as Stage N1 until a K-complex or sleep spindle reappears.
-        -   A major body movement occurs followed by slow eye movements. The epoch after the body movement should be scored as Stage N1.
+- **Rule N2.1 (Onset):** In the absence of criteria for stage N3, presence of ≥1 K complexes unassociated with arousals or ≥1 sleep spindles (11–16 Hz) occurring in the first half of the epoch or the last half of the preceding epoch.
+- **Rule N2.2 (Continuation):** Epoch exhibits LAMF activity without K complexes or sleep spindles, but is preceded by an epoch containing non-arousal-associated K complexes or sleep spindles without an intervening arousal.
+- **Rule N2.3 (Continuation):** Epoch following an epoch of stage N3 does not meet criteria for stage N3, stage W, or stage R, with no intervening arousal.
+- **Rule N2.4 (Termination):** End N2 when transitioning to stage W, stage N3, or stage R; upon an arousal followed by LAMF (revert to N1 until a K complex unassociated with an arousal or a sleep spindle reappears); or upon a major body movement followed by SEMs (revert to N1).
 
-### Stage N3 (NREM Stage 3)
+### Stage N3 (NREM 3)
 
--   **Rule N3.1**: Score as **Stage N3** if ≥20% of an epoch consists of slow-wave activity (0.5–2 Hz, >75 µV in frontal channels).
+- **Rule N3.1 (Onset):** ≥20% of the epoch consists of slow wave activity (0.5–2.0 Hz, peak-to-peak amplitude >75 µV), predominantly in the frontal derivation (F4-M1).
 
 ### Stage R (REM Sleep)
 
--   **Start of Stage R (Definite Stage R)**:
-    -   **Rule R.1**: Score the epoch as **Stage R** if all of the following phenomena are present:
-        -   Low-amplitude, mixed-frequency (LAMF) EEG activity.
-        -   Low chin EMG tone.
-        -   Rapid eye movements (REMs).
--   **Continuation of Stage R**:
-    -   **Rule R.2**: If an epoch is contiguous with a definite Stage R epoch (before or after) and all of the following standards are met, continue scoring as **Stage R** even if the epoch has no REMs:
-        -   The EEG shows LAMF activity with no K-complexes or sleep spindles.
-        -   The chin EMG tone remains low.
-        -   No arousal occurs.
--   **End of Stage R**:
-    -   **Rule R.3**: End scoring **Stage R** when any of the following events occur:
-        -   Transition to Stage W or Stage N3.
-        -   Chin EMG tone markedly increases above the Stage R level, and the epoch meets criteria for Stage N1.
-        -   An arousal occurs followed by slow eye movements. Subsequent epochs should be scored as Stage N1.
-        -   K-complexes or sleep spindles appear without REMs. Score the epoch as Stage N2.
+- **Rule R.1 (Onset, definite R):** Simultaneous presence of (a) LAMF EEG without K complexes or sleep spindles, (b) low chin EMG tone for the majority of the epoch and concurrent with REMs, and (c) REMs at any position within the epoch.
+- **Rule R.2 (Continuation):** In the absence of REMs, epoch contiguous with a definite R epoch exhibits LAMF EEG without K complexes or sleep spindles and low chin EMG tone, with no intervening arousal and no SEMs following an arousal or stage W.
+- **Rule R.3 (Termination):** End R when transitioning to W or N3; chin EMG tone increases above the level of stage R for the majority of the epoch with N1-like EEG; an arousal occurs followed by SEMs (score as N1 even if chin EMG remains low); or K complexes/sleep spindles appear in the first half of the epoch without REMs (score as N2).
 
-### Major Body Movements (MBM)
+### Major Body Movement (MBM)
 
--   **Definition**: A major body movement is when movement and muscle artifact obscure more than half of the epoch's EEG signal, making the sleep stage indeterminable.
--   **Rule MBM.1**: If alpha rhythm can be identified in any part of the epoch, or the epochs immediately before and after are both Stage W, score the epoch with the body movement as **Stage W**.
--   **Rule MBM.2**: In other situations, score the epoch containing the major body movement as the same stage as the epoch that follows.
+- **Rule MBM.1 (Scoring):** Epoch is obscured by movement and muscle artifact for more than half an epoch. Scored as W if posterior dominant rhythm (alpha rhythm) is present for part of the epoch, or if an epoch scoreable as stage W either precedes or follows the epoch.
+- **Rule MBM.2 (Scoring):** Epoch obscured by movement and muscle artifact for more than half an epoch without meeting the stage-W criteria of MBM.1. Scored as the same stage as the epoch that follows it.
+
+## Waveform and Event Definitions
+
+- **Slow wave activity:** EEG waves with a frequency of 0.5–2.0 Hz and a peak-to-peak amplitude >75 µV, measured in the frontal derivations (F4-M1).
+- **Alpha rhythm (posterior dominant rhythm, PDR):** Trains of 8–13 Hz sinusoidal waves recorded over the occipital region (O2-M1) that appear with eye closure and attenuate with eye opening.
+- **Theta waves:** EEG waves with a frequency of 4–8 Hz.
+- **Eye blinks:** Conjugate vertical eye movements at a frequency of 0.5–2 Hz seen during wakefulness in EOG channels.
+- **Rapid eye movements (REMs):** Conjugate, irregular, sharply peaked eye movements with an initial deflection usually lasting <500 ms.
+- **Slow eye movements (SEMs):** Conjugate, relatively regular sinusoidal eye movements with an initial deflection usually lasting >500 ms.
+- **Low-amplitude mixed-frequency (LAMF) activity:** Low-amplitude EEG activity predominantly composed of 4–7 Hz activity.
+- **Vertex sharp waves (V waves):** Sharply contoured waves lasting <0.5 s, maximal over the central region (C4-M1), and distinguishable from background EEG.
+- **K complex:** A well-delineated negative sharp wave immediately followed by a positive component, with total duration ≥0.5 s, distinguishable from background EEG and usually maximal in the frontal derivation (F4-M1). A K complex occurring concurrently with or within 1 s after an arousal is considered arousal-associated.
+- **Sleep spindle:** A burst of 11–16 Hz EEG activity lasting ≥0.5 s, typically maximal over the central region (C4-M1).
+- **Low chin EMG tone:** Baseline EMG activity in the chin derivation no higher than in any other sleep stage and usually at the lowest level of the entire recording.
+- **Sawtooth waves:** Trains of sharply contoured or triangular 2–6 Hz waves maximal over the central region and often preceding a burst of REMs.
+- **Arousal:** An abrupt shift in EEG frequency including alpha, theta, and/or frequencies >16 Hz (excluding spindles) lasting ≥3 s, preceded by at least 10 s of stable sleep; scoring an arousal during stage R additionally requires a concurrent increase in chin EMG lasting ≥1 s.
